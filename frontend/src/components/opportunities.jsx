@@ -5,7 +5,7 @@ import {
   ArrowLeft, CheckCircle2, FileText, Upload, Timer, SearchX,
 } from 'lucide-react'
 import api, { errorMessage, fieldErrors } from '../lib/api'
-import { deadlineLabel, daysLeft, formatDate, lines } from '../lib/format'
+import { ORG, deadlineLabel, daysLeft, formatDate, lines } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { Alert, EmptyState, Field, Modal, PageLoader, Pagination, Spinner, StatusBadge } from './ui'
@@ -275,6 +275,10 @@ export function OpportunityDetail({ kind, embedded = false }) {
     setItem(null); setError('')
     api.get(`${cfg.api}/${slug}`).then((r) => setItem(r.data)).catch((e) => setError(e.response?.status === 404 ? 'notfound' : errorMessage(e)))
   }, [slug, cfg.api, user?.id])
+
+  useEffect(() => {
+    if (item?.title) document.title = `${item.title} | ${ORG.name}`
+  }, [item?.title])
 
   const back = embedded ? cfg.dashPath : cfg.publicPath
 

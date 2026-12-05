@@ -12,6 +12,8 @@ function Social({ href, label, path }) {
   )
 }
 
+const socialNames = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', x: 'X (Twitter)' }
+
 const icons = {
   facebook: 'M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4z',
   instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10m0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4M17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4M21.9 7.6c-.1-1.6-.4-3-1.6-4.1C19.2 2.4 17.8 2 16.2 2 14.6 1.9 9.4 1.9 7.8 2c-1.6.1-3 .4-4.1 1.6C2.5 4.7 2.2 6.1 2.1 7.7 2 9.3 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.1 1.2 1.2 2.5 1.5 4.1 1.6 1.6.1 6.8.1 8.4 0 1.6-.1 3-.4 4.1-1.6 1.2-1.2 1.5-2.5 1.6-4.1.1-1.6.1-6.8 0-8.5',
@@ -21,7 +23,8 @@ const icons = {
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-950 text-brand-100">
+    <footer className="relative overflow-hidden bg-brand-950 text-brand-100">
+      <div className="h-1 bg-gradient-to-r from-brand-600 via-gold-400 to-brand-600" />
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light />
@@ -29,14 +32,14 @@ export default function Footer() {
             {ORG.name} connects job seekers and students with genuine work and study opportunities abroad, with honest guidance at every step.
           </p>
           <div className="mt-5 flex gap-2">
-            {Object.entries(ORG.socials).map(([k, href]) => <Social key={k} href={href} label={k} path={icons[k]} />)}
+            {Object.entries(ORG.socials).map(([k, href]) => <Social key={k} href={href} label={`${ORG.short} on ${socialNames[k]}`} path={icons[k]} />)}
           </div>
         </div>
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Quick links</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {[['About Us', '/about'], ['Our Services', '/services'], ['Jobs Abroad', '/jobs'], ['Study Abroad', '/study-abroad'], ['Contact Us', '/contact']].map(([l, to]) => (
-              <li key={to}><Link to={to} className="hover:text-gold-400">{l}</Link></li>
+            {[['About Us', '/about'], ['Our Programmes', '/programmes'], ['Our Services', '/services'], ['Jobs Abroad', '/jobs'], ['Study Abroad', '/study-abroad'], ['Contact Us', '/contact']].map(([l, to]) => (
+              <li key={to}><Link to={to} className="inline-block transition hover:translate-x-1 hover:text-gold-400">{l}</Link></li>
             ))}
           </ul>
         </div>
@@ -44,7 +47,7 @@ export default function Footer() {
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">For applicants</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[['Create an account', '/register'], ['Log in', '/login'], ['My applications', '/dashboard/applications'], ['My profile & CV', '/dashboard/profile']].map(([l, to]) => (
-              <li key={to}><Link to={to} className="hover:text-gold-400">{l}</Link></li>
+              <li key={to}><Link to={to} className="inline-block transition hover:translate-x-1 hover:text-gold-400">{l}</Link></li>
             ))}
           </ul>
         </div>

@@ -2,12 +2,13 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2, X, Inbox } from 'lucide-react'
 import { STATUS_STYLES } from '../lib/format'
+import { useCountUp } from '../lib/hooks'
 
 export function Logo({ light = false, compact = false, className = '' }) {
   return (
     <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Maendeleo Mapya Grassroots Initiative home">
-      <span className={`${compact ? 'h-6 w-10' : 'h-7 w-12'} shrink-0 overflow-hidden rounded-lg bg-white`}>
-        <img src="/maendeleo-mapya-logo.png" alt="" className="block size-12 max-w-none object-cover object-top" />
+      <span className={`${compact ? 'size-10' : 'size-11'} grid shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-black/5`}>
+        <img src="/logo-mark.png" alt="" className="size-full object-contain" width="44" height="44" />
       </span>
       <span className="leading-tight">
         <span className={`block font-extrabold tracking-tight ${compact ? 'text-sm' : 'text-base'} ${light ? 'text-white' : 'text-slate-900'}`}>Maendeleo Mapya</span>
@@ -142,6 +143,46 @@ export function StatCard({ icon: Icon, label, value, hint, tone = 'brand' }) {
         {Icon && <span className={`rounded-xl p-2.5 ${tones[tone]}`}><Icon className="size-5" /></span>}
       </div>
       {hint && <p className="mt-2 text-xs text-slate-500">{hint}</p>}
+    </div>
+  )
+}
+
+/** A number that counts up when it scrolls into view. */
+export function CountUp({ value, suffix = '', className = '' }) {
+  const [ref, shown] = useCountUp(value)
+  return <span ref={ref} className={`tabular-nums ${className}`}>{shown == null ? '—' : `${shown.toLocaleString()}${suffix}`}</span>
+}
+
+/** Full-screen photo viewer with keyboard (arrows, Esc) and button navigation. */
+export function Lightbox({ photos, index, onClose, onIndex }) {
+  const open = index !== null
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onIndex((index + 1) % photos.length)
+      if (e.key === 'ArrowLeft') onIndex((index - 1 + photos.length) % photos.length)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [open, index, photos.length, onClose, onIndex])
+
+  if (!open) return null
+  const photo = photos[index]
+  const nav = 'absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/25'
+  return (
+    <div className="lightbox fixed inset-0 z-[60] flex items-center justify-center bg-brand-950/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={photo.caption} onClick={onClose}>
+      <figure className="relative max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+        <img key={photo.src} src={photo.src} alt={photo.alt} className="lightbox-img max-h-[80vh] w-auto rounded-2xl object-contain shadow-2xl" />
+        <figcaption className="mt-4 flex items-center justify-between gap-4 text-sm text-brand-100">
+          <span className="font-semibold text-white">{photo.caption}</span>
+          <span className="tabular-nums">{index + 1} / {photos.length}</span>
+        </figcaption>
+      </figure>
+      <button className={`${nav} left-3 sm:left-6`} aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); onIndex((index - 1 + photos.length) % photos.length) }}><ChevronLeft className="size-6" /></button>
+      <button className={`${nav} right-3 sm:right-6`} aria-label="Next photo" onClick={(e) => { e.stopPropagation(); onIndex((index + 1) % photos.length) }}><ChevronRight className="size-6" /></button>
+      <button className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/25" aria-label="Close" onClick={onClose}><X className="size-6" /></button>
     </div>
   )
 }
