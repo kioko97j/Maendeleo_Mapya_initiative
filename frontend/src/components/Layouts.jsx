@@ -3,7 +3,7 @@ import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { LogOut, Menu, X, ExternalLink, ArrowUp } from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
-import { Logo, PageLoader } from './ui'
+import { Logo, PageLoader, ThemeToggle } from './ui'
 import { useAuth, homeFor } from '../context/AuthContext'
 import { ORG, initials } from '../lib/format'
 import { useScrolled } from '../lib/hooks'
@@ -52,7 +52,7 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1"><Outlet /></main>
+      <main className="public-main flex-1"><Outlet /></main>
       <Footer />
       <FloatingActions />
     </div>
@@ -128,6 +128,7 @@ export function DashboardLayout({ nav, title }) {
           </button>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-3">
+            <ThemeToggle tone="dark" />
             <div className="text-right">
               <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
               <p className="text-xs capitalize text-slate-500">{user?.role}</p>

@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Loader2, X, Inbox } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Loader2, X, Inbox, Sun, Moon } from 'lucide-react'
 import { STATUS_STYLES } from '../lib/format'
 import { useCountUp } from '../lib/hooks'
+import { useTheme } from '../lib/theme'
 
 export function Logo({ light = false, compact = false, className = '' }) {
   return (
     <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Maendeleo Mapya Grassroots Initiative home">
-      <span className={`${compact ? 'size-10' : 'size-11'} grid shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-black/5`}>
+      <span className={`${compact ? 'size-10' : 'size-11'} grid shrink-0 place-items-center rounded-xl bg-[#fff] p-1 shadow-sm ring-1 ring-black/5`}>
         <img src="/logo-mark.png" alt="" className="size-full object-contain" width="44" height="44" />
       </span>
       <span className="leading-tight">
@@ -15,6 +16,22 @@ export function Logo({ light = false, compact = false, className = '' }) {
         <span className={`block whitespace-nowrap font-semibold uppercase ${compact ? 'text-[9px] tracking-[0.08em]' : 'text-[10px] tracking-[0.12em]'} ${light ? 'text-brand-200' : 'text-brand-600'}`}>Grassroots Initiative</span>
       </span>
     </Link>
+  )
+}
+
+/** Light / dark mode switch. `tone="light"` is for use on purple or glass backgrounds. */
+export function ThemeToggle({ tone = 'light', className = '' }) {
+  const [theme, toggle] = useTheme()
+  const dark = theme === 'dark'
+  const styles = tone === 'light'
+    ? 'bg-white/10 text-white ring-white/20 hover:bg-white/20'
+    : 'bg-slate-100 text-slate-700 ring-slate-200 hover:bg-slate-200'
+  return (
+    <button type="button" onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
+      className={`relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full ring-1 transition ${styles} ${className}`}>
+      <Sun className={`absolute size-[18px] text-gold-300 transition duration-500 ${dark ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'}`} />
+      <Moon className={`absolute size-[18px] transition duration-500 ${dark ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'}`} />
+    </button>
   )
 }
 

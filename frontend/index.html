@@ -15,6 +15,16 @@
     <meta property="og:description" content="Verified jobs abroad, further education opportunities and grassroots community programmes." />
     <meta property="og:image" content="/maendeleo-mapya-logo.png" />
     <title>Maendeleo Mapya Grassroots Initiative | Jobs Abroad &amp; Further Education</title>
+    <script>
+      // Apply the saved (or system) colour theme before first paint, to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('mmi_theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

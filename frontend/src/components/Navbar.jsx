@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, Mail, LayoutDashboard, ChevronDown } from 'lucide-react'
-import { Logo } from './ui'
+import { Logo, ThemeToggle } from './ui'
 import { useAuth, homeFor } from '../context/AuthContext'
 import { ORG } from '../lib/format'
 import { PROGRAMMES } from '../lib/content'
@@ -116,10 +116,10 @@ export default function Navbar() {
   })
 
   return (
-    <header className="sticky top-0 z-40">
+    <header className="fixed inset-x-0 top-0 z-40">
       <div className={`grid bg-gold-400 text-brand-950 transition-[grid-template-rows] duration-300 ${scrolled ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}>
         <div className="overflow-hidden">
-          <div className="container-x flex min-h-8 items-center justify-between gap-2 py-1 text-[11px] font-semibold">
+          <div className="container-x flex h-8 items-center justify-between gap-2 text-[11px] font-semibold">
             <div className="flex min-w-0 items-center gap-x-3 sm:gap-x-5">
               <a href={`tel:${ORG.phone.replace(/\s/g, '')}`} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:underline">
                 <Phone className="size-3.5" />{ORG.phone}
@@ -130,7 +130,7 @@ export default function Navbar() {
             </div>
             <div className="flex shrink-0 items-center gap-3">
               {Object.entries(socialIcons).map(([name, path]) => (
-                <a key={name} href={ORG.socials[name]} target="_blank" rel="noreferrer" aria-label={`${ORG.short} on ${name}`} className="transition hover:scale-110 hover:text-brand-700">
+                <a key={name} href={ORG.socials[name]} target="_blank" rel="noreferrer" aria-label={`${ORG.short} on ${name}`} className="transition hover:scale-110 hover:opacity-70">
                   <svg viewBox="0 0 24 24" className="size-3.5 fill-current" aria-hidden="true"><path d={path} /></svg>
                 </a>
               ))}
@@ -139,8 +139,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className={`border-b border-brand-900 transition-all duration-300 ${scrolled ? 'bg-brand-800/95 shadow-lg shadow-brand-950/20 backdrop-blur-md' : 'bg-brand-700 shadow-md'}`}>
-        <nav className={`container-x flex items-center justify-between gap-2 transition-all duration-300 ${scrolled ? 'min-h-16 py-1.5' : 'min-h-[4.5rem] py-2'}`} aria-label="Main">
+      <div className={`transition-all duration-500 ${scrolled ? 'px-2 pt-2 sm:px-4' : ''}`}>
+        <div className={`glass-nav mx-auto transition-all duration-500 ${scrolled
+          ? 'is-scrolled max-w-7xl rounded-2xl shadow-2xl shadow-brand-950/30'
+          : 'max-w-full border-b border-white/10'}`}>
+        <nav className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 transition-all duration-500 sm:px-6 lg:px-8 ${scrolled ? 'h-16' : 'h-[4.5rem]'}`} aria-label="Main">
           <Logo light compact className="shrink-0" />
 
           <div className="hidden items-center gap-0.5 lg:flex">
@@ -153,6 +156,7 @@ export default function Navbar() {
           </div>
 
           <div className="hidden shrink-0 items-center gap-1.5 lg:flex">
+            <ThemeToggle />
             {user ? (
               <Link to={homeFor(user)} className="btn-gold btn-sm">
                 <LayoutDashboard className="size-3.5" />Dashboard
@@ -165,19 +169,22 @@ export default function Navbar() {
             )}
           </div>
 
+          <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
           <button
-            className="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden"
+            className="rounded-lg p-2 text-white hover:bg-white/10"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
+          </div>
         </nav>
 
         {open && (
-          <div className="mobile-menu max-h-[calc(100vh-6rem)] overflow-y-auto border-t border-white/15 bg-brand-800 lg:hidden">
-            <div className="container-x flex flex-col gap-1 py-3">
+          <div className="mobile-menu max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-white/15 lg:hidden">
+            <div className="flex flex-col gap-1 px-4 py-3 sm:px-6">
               <Link to="/" onClick={closeMenu} className={`nav-link ${isActive('/') ? 'is-active' : ''}`}>Home</Link>
               {[['About', aboutLinks], ['Programmes', programmeLinks]].map(([label, links]) => (
                 <details key={label} className="nav-dropdown group rounded-lg px-3">
@@ -205,6 +212,7 @@ export default function Navbar() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </header>
   )

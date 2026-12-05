@@ -3,14 +3,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Briefcase, GraduationCap, LineChart } from 'lucide-react'
 import { useAuth, homeFor } from '../../context/AuthContext'
 import { errorMessage, fieldErrors } from '../../lib/api'
-import { Alert, Field, Logo, Spinner } from '../../components/ui'
+import { Alert, Field, Logo, Spinner, ThemeToggle } from '../../components/ui'
 
 function AuthShell({ title, subtitle, children }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2" data-motion-page>
       <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
         <div className="mx-auto w-full max-w-md">
-          <Logo />
+          <div className="flex items-center justify-between gap-4"><Logo /><ThemeToggle tone="dark" /></div>
           <h1 className="mt-10 text-3xl font-extrabold tracking-tight">{title}</h1>
           <p className="mt-2 text-slate-500">{subtitle}</p>
           <div className="mt-8">{children}</div>

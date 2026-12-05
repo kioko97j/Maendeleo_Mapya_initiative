@@ -7,9 +7,8 @@ import {
 import api from '../../lib/api'
 import { JobCard, ProgramCard } from '../../components/opportunities'
 import { CountUp, Lightbox } from '../../components/ui'
-import { ORG } from '../../lib/format'
 import { COMMUNITY_PHOTOS, PROGRAMMES } from '../../lib/content'
-import { useRotatingIndex } from '../../lib/hooks'
+import HomeHero from '../../components/HomeHero'
 
 const services = [
   { icon: Briefcase, title: 'Overseas Job Placement', text: 'Verified vacancies with licensed employers in the Gulf, Europe, North America and beyond.' },
@@ -34,7 +33,6 @@ const testimonials = [
   { name: 'Faith N.', role: "Master's student, Germany", text: 'I didn’t know where to start with studying abroad. They helped me choose a programme, apply, and get my student visa.' },
 ]
 
-const heroWords = ['jobs abroad', 'further study', 'new skills', 'a brighter future']
 
 /** Featured items first; if none are featured, fall back to the latest listings. */
 async function loadHighlights(path) {
@@ -54,28 +52,16 @@ function SectionIntro({ eyebrow, title, text, center = true }) {
   )
 }
 
-function HeroChip({ icon: Icon, tone, label, value, className }) {
-  return (
-    <div className={`absolute flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 pr-5 shadow-2xl ring-1 ring-black/5 backdrop-blur ${className}`}>
-      <span className={`grid size-11 place-items-center rounded-xl ${tone}`}><Icon className="size-5" /></span>
-      <div>
-        <p className="text-xl font-extrabold leading-none text-slate-900">{value}</p>
-        <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
-      </div>
-    </div>
-  )
-}
-
 export default function Home() {
   const [stats, setStats] = useState(null)
+  const [statsFailed, setStatsFailed] = useState(false)
   const [jobs, setJobs] = useState(null)
   const [programs, setPrograms] = useState(null)
   const [tab, setTab] = useState('job')
   const [photo, setPhoto] = useState(null)
-  const wordIndex = useRotatingIndex(heroWords.length)
 
   useEffect(() => {
-    api.get('/stats').then((r) => setStats(r.data)).catch(() => {})
+    api.get('/stats').then((r) => setStats(r.data)).catch(() => setStatsFailed(true))
     loadHighlights('/jobs').then(setJobs).catch(() => setJobs([]))
     loadHighlights('/programs').then(setPrograms).catch(() => setPrograms([]))
   }, [])
@@ -88,6 +74,10 @@ export default function Home() {
     hasPrograms && { key: 'program', label: 'Study Abroad', icon: GraduationCap },
   ].filter(Boolean)
 
+  // Newest jobs and programmes, alternating, for the hero's "just listed" ticker.
+  const latest = [...(jobs || []).map((j) => ({ title: j.title, where: [j.city, j.country].filter(Boolean).join(', '), to: `/jobs/${j.slug}` })),
+    ...(programs || []).map((p) => ({ title: p.title, where: p.institution || p.country, to: `/study-abroad/${p.slug}` }))]
+
   const statItems = [
     { value: stats?.open_jobs, label: 'Open jobs abroad' },
     { value: stats?.open_programs, label: 'Study programmes' },
@@ -98,56 +88,11 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="home-hero-motion relative isolate overflow-hidden bg-brand-900">
-        <div className="bg-dots absolute inset-0 -z-10" />
-        <div className="motion-float absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-brand-500/40 blur-3xl" />
-        <div className="motion-float motion-float-delayed absolute -bottom-40 -left-40 -z-10 size-[28rem] rounded-full bg-gold-500/20 blur-3xl" />
-        <div className="container-x relative grid items-center gap-14 py-20 lg:grid-cols-2 lg:py-28">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-brand-100 ring-1 ring-white/15">
-              <ShieldCheck className="size-4 text-gold-400" /> Empowered communities · Sustainable change
-            </span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Opening doors to{' '}
-              <span className="relative block min-h-[2.3em] sm:min-h-[1.15em] sm:whitespace-nowrap">
-                <span key={wordIndex} className="rotating-word text-gradient-gold pb-1">{heroWords[wordIndex]}.</span>
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">
-              {ORG.name} connects Kenyans with genuine jobs abroad and further education, and invests in grassroots programmes that help communities grow.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/jobs" className="btn-gold group px-6 py-3 text-base shadow-lg shadow-gold-500/20"><Briefcase className="size-5" />Find Jobs Abroad<ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>
-              <Link to="/study-abroad" className="btn bg-white/10 px-6 py-3 text-base text-white ring-1 ring-white/25 hover:bg-white/20"><GraduationCap className="size-5" />Study Abroad</Link>
-            </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-brand-200">
-              {['Verified employers', 'Free account', 'Track applications online'].map((t) => (
-                <span key={t} className="flex items-center gap-2"><BadgeCheck className="size-5 text-gold-400" />{t}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative hidden lg:block">
-            <div className="relative mx-auto aspect-[4/5] max-w-md">
-              <div className="absolute inset-0 rotate-3 rounded-[2rem] bg-gold-400/30" />
-              <img src="/community/student-outreach.webp" alt="Students celebrating together at a community event"
-                className="relative size-full rounded-[2rem] object-cover shadow-2xl ring-4 ring-white/10" />
-              <img src="/community/classroom-session.webp" alt=""
-                className="motion-float absolute -bottom-10 -left-14 w-48 rounded-2xl border-4 border-white object-cover shadow-2xl" />
-              <HeroChip icon={Briefcase} tone="bg-brand-100 text-brand-700" label="Open jobs abroad"
-                value={<CountUp value={stats?.open_jobs} />} className="-left-10 top-10" />
-              <HeroChip icon={GraduationCap} tone="bg-sky-100 text-sky-700" label="Study programmes"
-                value={<CountUp value={stats?.open_programs} />} className="-right-8 top-1/2" />
-              <HeroChip icon={Globe2} tone="bg-amber-100 text-amber-700" label="Destination countries"
-                value={<CountUp value={stats?.countries} />} className="-bottom-6 right-6" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero stats={stats} latest={latest} />
 
       {/* Stats band */}
-      <section className="relative bg-brand-800">
+      {!statsFailed && (
+      <section id="home-stats" className="relative scroll-mt-20 bg-brand-800">
         <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-3 lg:grid-cols-5">
           {statItems.map(({ value, label }, i) => (
             <div key={label} className={`text-center ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
@@ -157,6 +102,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {/* About snippet */}
       <section className="section">
