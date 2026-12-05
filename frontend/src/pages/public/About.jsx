@@ -1,7 +1,13 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Target, Eye, HeartHandshake, ShieldCheck, Scale, Users, Sparkles } from 'lucide-react'
+import {
+  Target, Eye, HeartHandshake, ShieldCheck, Scale, Users, Sparkles, Briefcase, GraduationCap, Globe2, Trophy, ArrowRight,
+} from 'lucide-react'
 import PageHero from '../../components/PageHero'
+import { CountUp } from '../../components/ui'
+import api from '../../lib/api'
 import { ORG } from '../../lib/format'
+import { PROGRAMMES } from '../../lib/content'
 
 const values = [
   { icon: ShieldCheck, title: 'Integrity', text: 'We are honest about costs, timelines and conditions. No hidden fees, no false promises.' },
@@ -12,14 +18,30 @@ const values = [
 ]
 
 export default function About() {
+  const [stats, setStats] = useState(null)
+  useEffect(() => { api.get('/stats').then((r) => setStats(r.data)).catch(() => {}) }, [])
+
+  const impact = [
+    { icon: Users, value: stats?.clients, label: 'Registered applicants' },
+    { icon: Trophy, value: stats?.placements, label: 'Successful placements' },
+    { icon: Briefcase, value: stats?.open_jobs, label: 'Open jobs abroad' },
+    { icon: GraduationCap, value: stats?.open_programs, label: 'Study programmes' },
+    { icon: Globe2, value: stats?.countries, label: 'Destination countries' },
+    { icon: HeartHandshake, value: PROGRAMMES.length, label: 'Community programme areas' },
+  ]
+
   return (
     <>
-      <PageHero title="About Us" subtitle={`Get to know ${ORG.name}: who we are, what we stand for and how we work.`} />
-      <section id="organization" className="section scroll-mt-32">
-        <div className="container-x grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-3">
+      <PageHero title="About Us" image="/community/community-gathering.webp"
+        subtitle={`Get to know ${ORG.name}: who we are, what we stand for and how we work.`} />
+
+      {/* Story */}
+      {/* Owner: add the organisation's registration details and licence numbers to this section. */}
+      <section id="organization" className="section scroll-mt-28">
+        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
+          <div>
             <p className="eyebrow">Our story</p>
-            <h2 className="section-title">A new beginning for every client</h2>
+            <h2 className="section-title">A new beginning for every person we serve</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-slate-600">
               <p>
                 {ORG.name} was founded to give job seekers and students a trustworthy path to opportunities abroad.
@@ -32,36 +54,71 @@ export default function About() {
                 platform lets clients create a profile, upload their documents once and apply to many opportunities, then
                 follow each application’s progress in real time.
               </p>
-              <p className="rounded-xl border-l-4 border-gold-500 bg-amber-50 p-4 text-sm text-slate-700">
-                <strong>Placeholder text:</strong> replace this section with the organisation’s actual history, registration details and licence numbers.
+              <p>
+                Alongside this, our grassroots programmes support girls and women, education, talent, climate action, youth and
+                volunteerism, so that development reaches the whole community.
               </p>
             </div>
           </div>
-          <div id="impact" className="scroll-mt-32 space-y-6 lg:col-span-2">
-            <div className="card p-7">
-              <Target className="size-9 text-brand-600" />
-              <h3 className="mt-4 text-xl font-bold">Our mission</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">To provide fair, transparent and well-supported access to employment and further education opportunities abroad.</p>
+          <div className="relative">
+            <div className="grid grid-cols-2 gap-4">
+              <img src="/community/community-meal.webp" alt="A volunteer sharing a meal with children" loading="lazy" className="aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
+              <div className="space-y-4 pt-10">
+                <img src="/community/school-visit.webp" alt="A volunteer with children during a school visit" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-lg" />
+                <div className="rounded-2xl bg-brand-700 p-5 text-white shadow-lg">
+                  <p className="text-3xl font-extrabold"><CountUp value={stats?.clients} /></p>
+                  <p className="mt-1 text-sm text-brand-100">people registered with us</p>
+                </div>
+              </div>
             </div>
-            <div className="card p-7">
-              <Eye className="size-9 text-brand-600" />
-              <h3 className="mt-4 text-xl font-bold">Our vision</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">A generation empowered by global work and learning experience, driving new development at home.</p>
-            </div>
+            <div className="absolute -bottom-6 -left-6 -z-10 size-40 rounded-3xl bg-gold-400/30" />
           </div>
         </div>
       </section>
-      <section id="team" className="scroll-mt-32 border-t border-slate-100 py-14">
-        <div className="container-x mx-auto max-w-3xl text-center">
-          <p className="eyebrow">The people behind the work</p>
-          <h2 className="section-title">Maendeleo Mapya Team</h2>
-          <p className="mt-4 leading-relaxed text-slate-600">
-            Our team works alongside communities to support learning, opportunity and positive change. For information about our team or ways to collaborate, please get in touch.
-          </p>
-          <Link to="/contact?subject=Team%20enquiry" className="btn-outline mt-6">Contact the team</Link>
+
+      {/* Mission & vision */}
+      <section className="bg-slate-50 py-16">
+        <div className="container-x grid gap-6 md:grid-cols-2">
+          {[
+            [Target, 'Our mission', 'To provide fair, transparent and well-supported access to employment and further education opportunities abroad, and to strengthen communities at home.'],
+            [Eye, 'Our vision', 'A generation empowered by global work and learning experience, driving new development at home.'],
+          ].map(([Icon, title, text]) => (
+            <div key={title} className="card group relative overflow-hidden p-8">
+              <div className="absolute -right-12 -top-12 size-40 rounded-full bg-brand-50 transition duration-500 group-hover:scale-125" />
+              <span className="relative grid size-14 place-items-center rounded-2xl bg-brand-700 text-white shadow-lg shadow-brand-700/25"><Icon className="size-7" /></span>
+              <h3 className="relative mt-5 text-xl font-bold">{title}</h3>
+              <p className="relative mt-2 leading-relaxed text-slate-600">{text}</p>
+            </div>
+          ))}
         </div>
       </section>
-      <section className="section bg-slate-50">
+
+      {/* Impact */}
+      <section id="impact" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-900 py-20">
+        <div className="bg-dots absolute inset-0 -z-10" />
+        <div className="motion-float absolute -left-32 top-0 -z-10 size-96 rounded-full bg-brand-500/30 blur-3xl" />
+        <div className="container-x">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-400">Our impact</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">The difference we are making</h2>
+            <p className="mt-4 text-brand-200">Live figures from our platform, updated as new people join and new opportunities open.</p>
+          </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {impact.map(({ icon: Icon, value, label }) => (
+              <div key={label} className="flex items-center gap-5 rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/10">
+                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold-400 text-brand-950"><Icon className="size-7" /></span>
+                <div>
+                  <p className="text-3xl font-extrabold text-white"><CountUp value={value} /></p>
+                  <p className="text-sm text-brand-200">{label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="section">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">What guides us</p>
@@ -69,15 +126,33 @@ export default function About() {
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {values.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="card p-6 text-center">
-                <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Icon className="size-7" /></span>
+              <div key={title} className="card group p-6 text-center">
+                <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition duration-300 group-hover:rotate-6 group-hover:bg-brand-700 group-hover:text-white"><Icon className="size-7" /></span>
                 <h3 className="mt-4 font-bold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
               </div>
             ))}
           </div>
-          <div className="mt-14 text-center">
-            <Link to="/register" className="btn-primary px-6 py-3">Start your journey with us</Link>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section id="team" className="scroll-mt-28 pb-20">
+        <div className="container-x">
+          <div className="relative isolate grid items-center gap-10 overflow-hidden rounded-3xl bg-slate-50 p-8 ring-1 ring-slate-200 sm:p-12 lg:grid-cols-5">
+            <img src="/community/youth-sports.webp" alt="Young footballers supported by the initiative" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-lg lg:col-span-2" />
+            <div className="lg:col-span-3">
+              <p className="eyebrow">The people behind the work</p>
+              <h2 className="section-title">Maendeleo Mapya Team</h2>
+              <p className="mt-4 leading-relaxed text-slate-600">
+                Our team works alongside communities to support learning, opportunity and positive change. We are always glad to hear
+                from volunteers, partners and anyone who shares our vision.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/contact?subject=Team%20enquiry" className="btn-primary group">Contact the team <ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>
+                <Link to="/register" className="btn-outline">Start your journey with us</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

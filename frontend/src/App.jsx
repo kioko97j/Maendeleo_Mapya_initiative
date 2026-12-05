@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Briefcase, GraduationCap, FileText, UserCircle, Users, Mail,
 } from 'lucide-react'
+import { useDocumentTitle } from './lib/hooks'
 import { DashboardLayout, GuestOnly, PublicLayout, RequireAuth } from './components/Layouts'
 import Home from './pages/public/Home'
 import About from './pages/public/About'
@@ -28,7 +29,8 @@ function MotionEffects() {
     const root = document.getElementById('root')
     if (!root) return undefined
 
-    const selector = 'main section, main article, main figure, main .card, [data-motion-page] > *'
+    // Heroes have their own entrance animation, so they are left out here.
+    const selector = 'main section:not(.page-hero-motion, .home-hero-motion), main article, main figure, main .card, [data-motion-page] > *'
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const observed = new WeakSet()
     let revealObserver
@@ -76,6 +78,20 @@ function MotionEffects() {
   return null
 }
 
+const TITLES = [
+  ['/about', 'About Us'], ['/programmes', 'Our Programmes'], ['/services', 'Our Services'],
+  ['/jobs', 'Jobs Abroad'], ['/study-abroad', 'Study Abroad'], ['/contact', 'Contact Us'],
+  ['/login', 'Log in'], ['/register', 'Create an account'], ['/dashboard', 'My Dashboard'], ['/admin', 'Administration'],
+]
+
+/** Keeps the browser tab title in step with the page. Detail pages refine it once their data loads. */
+function RouteTitle() {
+  const { pathname } = useLocation()
+  const match = TITLES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  useDocumentTitle(pathname === '/' ? null : match?.[1] || 'Page not found')
+  return null
+}
+
 const clientNav = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/dashboard/jobs', label: 'Jobs Abroad', icon: Briefcase },
@@ -98,6 +114,7 @@ export default function App() {
   return (
     <>
       <MotionEffects />
+      <RouteTitle />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />

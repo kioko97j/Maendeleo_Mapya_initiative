@@ -38,23 +38,32 @@ const services = [
 export default function Services() {
   return (
     <>
-      <PageHero title="Our Services" subtitle="End-to-end support for working and studying abroad, from your first application to settling in." />
+      <PageHero title="Our Services" image="/community/classroom-session.webp" subtitle="End-to-end support for working and studying abroad, from your first application to settling in." />
       <section className="section">
         <div className="container-x grid gap-8 md:grid-cols-2">
           {services.map(({ icon: Icon, title, text, points }) => (
-            <div key={title} className="card p-8">
-              <span className="grid size-14 place-items-center rounded-2xl bg-brand-700 text-white"><Icon className="size-7" /></span>
-              <h2 className="mt-5 text-xl font-bold">{title}</h2>
-              <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
-              <ul className="mt-5 space-y-2.5">
+            <div key={title} className="card group relative overflow-hidden p-8">
+              <div className="absolute -right-14 -top-14 size-44 rounded-full bg-brand-50 transition duration-500 group-hover:scale-125" />
+              <span className="relative grid size-14 place-items-center rounded-2xl bg-brand-700 text-white shadow-lg shadow-brand-700/25 transition duration-300 group-hover:rotate-6"><Icon className="size-7" /></span>
+              <h2 className="relative mt-5 text-xl font-bold">{title}</h2>
+              <p className="relative mt-2 leading-relaxed text-slate-600">{text}</p>
+              <ul className="relative mt-5 space-y-2.5">
                 {points.map((p) => <li key={p} className="flex gap-2.5 text-sm text-slate-600"><CheckCircle2 className="size-5 shrink-0 text-brand-600" />{p}</li>)}
               </ul>
             </div>
           ))}
         </div>
-        <div className="container-x mt-14 flex flex-wrap justify-center gap-3">
-          <Link to="/jobs" className="btn-primary px-6 py-3">Browse jobs abroad</Link>
-          <Link to="/study-abroad" className="btn-outline px-6 py-3">Browse study programmes</Link>
+        <div className="container-x mt-16">
+          <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-brand-700 to-brand-900 p-8 text-center shadow-xl sm:p-10 lg:flex-row lg:text-left">
+            <div>
+              <h2 className="text-2xl font-extrabold text-white">Ready to find your opportunity?</h2>
+              <p className="mt-2 text-brand-100">Browse verified openings and apply online in minutes.</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/jobs" className="btn-gold px-6 py-3">Browse jobs abroad</Link>
+              <Link to="/study-abroad" className="btn bg-white/10 px-6 py-3 text-white ring-1 ring-white/25 hover:bg-white/20">Browse study programmes</Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

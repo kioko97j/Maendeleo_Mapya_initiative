@@ -20,7 +20,7 @@ export default function Contact() {
     if (subject) setForm((current) => ({ ...current, subject }))
   }, [searchParams])
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  const set = (k) => (e) => setForm((current) => ({ ...current, [k]: e.target.value }))
 
   const submit = async (e) => {
     e.preventDefault()
@@ -47,13 +47,13 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero title="Contact Us" subtitle="Have a question about a job, a study programme or your application? We are happy to help." />
+      <PageHero title="Contact Us" image="/community/community-meal.webp" subtitle="Have a question about a job, a study programme or your application? We are happy to help." />
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
             {info.map(([Icon, label, value, href]) => (
-              <div key={label} className="card flex items-start gap-4 p-5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><Icon className="size-5" /></span>
+              <div key={label} className="card group flex items-start gap-4 p-5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white"><Icon className="size-5" /></span>
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{label}</p>
                   {href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-sm text-brand-700 hover:underline break-all">{value}</a>
@@ -63,16 +63,19 @@ export default function Contact() {
             ))}
           </div>
           <form onSubmit={submit} className="card space-y-5 p-6 sm:p-8 lg:col-span-3">
-            <h2 className="text-xl font-bold">Send us a message</h2>
+            <div>
+              <h2 className="text-xl font-bold">Send us a message</h2>
+              <p className="mt-1 text-sm text-slate-500">We usually reply within one working day.</p>
+            </div>
             <Alert type={status.type}>{status.text}</Alert>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Full name" error={errors.name}><input className="input" value={form.name} onChange={set('name')} required /></Field>
-              <Field label="Email" error={errors.email}><input type="email" className="input" value={form.email} onChange={set('email')} required /></Field>
-              <Field label="Phone (optional)" error={errors.phone}><input className="input" value={form.phone} onChange={set('phone')} /></Field>
+              <Field label="Full name" error={errors.name}><input autoComplete="name" className="input" value={form.name} onChange={set('name')} required /></Field>
+              <Field label="Email" error={errors.email}><input type="email" autoComplete="email" className="input" value={form.email} onChange={set('email')} required /></Field>
+              <Field label="Phone (optional)" error={errors.phone}><input type="tel" autoComplete="tel" className="input" value={form.phone} onChange={set('phone')} /></Field>
               <Field label="Subject" error={errors.subject}><input className="input" value={form.subject} onChange={set('subject')} required /></Field>
             </div>
-            <Field label="Message" error={errors.message}><textarea className="input min-h-36" value={form.message} onChange={set('message')} required /></Field>
-            <button className="btn-primary" disabled={busy}>{busy ? <Spinner className="size-4" /> : <Send className="size-4" />}Send message</button>
+            <Field label="Message" error={errors.message}><textarea className="input min-h-36" value={form.message} onChange={set('message')} required maxLength={5000} /></Field>
+            <button className="btn-primary w-full py-3 sm:w-auto" disabled={busy}>{busy ? <Spinner className="size-4" /> : <Send className="size-4" />}Send message</button>
           </form>
         </div>
       </section>
