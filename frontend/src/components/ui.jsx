@@ -7,13 +7,13 @@ import { useTheme } from '../lib/theme'
 
 export function Logo({ light = false, compact = false, className = '' }) {
   return (
-    <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Maendeleo Mapya Grassroots Initiative home">
+    <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Maendeleo Mapya Grassroot Initiative home">
       <span className={`${compact ? 'size-10' : 'size-11'} grid shrink-0 place-items-center rounded-xl bg-[#fff] p-1 shadow-sm ring-1 ring-black/5`}>
         <img src="/logo-mark.png" alt="" className="size-full object-contain" width="44" height="44" />
       </span>
       <span className="leading-tight">
         <span className={`block font-extrabold tracking-tight ${compact ? 'text-sm' : 'text-base'} ${light ? 'text-white' : 'text-slate-900'}`}>Maendeleo Mapya</span>
-        <span className={`block whitespace-nowrap font-semibold uppercase ${compact ? 'text-[9px] tracking-[0.08em]' : 'text-[10px] tracking-[0.12em]'} ${light ? 'text-brand-200' : 'text-brand-600'}`}>Grassroots Initiative</span>
+        <span className={`block whitespace-nowrap font-semibold uppercase ${compact ? 'text-[9px] tracking-[0.08em]' : 'text-[10px] tracking-[0.12em]'} ${light ? 'text-brand-200' : 'text-brand-600'}`}>Grassroot Initiative</span>
       </span>
     </Link>
   )

@@ -39,20 +39,20 @@ export const STATUS_STYLES = {
   draft: 'bg-amber-50 text-amber-700 ring-amber-600/20',
 }
 
-/** Placeholder organisation details. Replace with the real ones. */
+/** Organisation details, taken from the original maendeleomapyainitiative.org site. */
 export const ORG = {
-  name: 'Maendeleo Mapya Grassroots Initiative',
+  name: 'Maendeleo Mapya Grassroot Initiative',
   short: 'MMI',
   tagline: 'Opening doors to work and study opportunities abroad.',
-  phone: '+254 700 000 000',
-  whatsapp: '254700000000',
+  phone: '+254 722 648 504',
+  phone2: '+254 725 142 003',
+  whatsapp: '254722648504',
   email: 'info@maendeleomapyainitiative.org',
   address: 'Nairobi, Kenya',
+  // Not stated on the original site. Confirm with the organisation.
   hours: 'Mon – Fri: 8:00am – 5:00pm · Sat: 9:00am – 1:00pm',
   socials: {
-    facebook: 'https://facebook.com/',
-    instagram: 'https://instagram.com/',
-    linkedin: 'https://linkedin.com/',
-    x: 'https://x.com/',
+    facebook: 'https://www.facebook.com/maendeleomapyagrassrootinitiative/',
+    youtube: 'https://www.youtube.com/@MaendeleoMapya',
   },
 }

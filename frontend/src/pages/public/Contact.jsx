@@ -40,6 +40,7 @@ export default function Contact() {
   const info = [
     [MapPin, 'Visit us', ORG.address],
     [Phone, 'Call us', ORG.phone, `tel:${ORG.phone.replace(/\s/g, '')}`],
+    [Phone, 'Or call', ORG.phone2, `tel:${ORG.phone2.replace(/\s/g, '')}`],
     [Mail, 'Email us', ORG.email, `mailto:${ORG.email}`],
     [MessageCircle, 'WhatsApp', 'Chat with us', `https://wa.me/${ORG.whatsapp}`],
     [Clock, 'Office hours', ORG.hours],

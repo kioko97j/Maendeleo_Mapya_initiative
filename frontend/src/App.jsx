@@ -10,6 +10,7 @@ import About from './pages/public/About'
 import Programmes from './pages/public/Programmes'
 import Services from './pages/public/Services'
 import Contact from './pages/public/Contact'
+import WaysToHelp from './pages/public/WaysToHelp'
 import NotFound from './pages/public/NotFound'
 import { JobDetailPage, JobsPage, ProgramDetailPage, ProgramsPage } from './pages/public/Listings'
 import { Login, Register } from './pages/public/Auth'
@@ -80,7 +81,7 @@ function MotionEffects() {
 
 const TITLES = [
   ['/about', 'About Us'], ['/programmes', 'Our Programmes'], ['/services', 'Our Services'],
-  ['/jobs', 'Jobs Abroad'], ['/study-abroad', 'Study Abroad'], ['/contact', 'Contact Us'],
+  ['/jobs', 'Jobs Abroad'], ['/study-abroad', 'Study Abroad'], ['/contact', 'Contact Us'], ['/ways-to-help', 'Ways To Help'],
   ['/login', 'Log in'], ['/register', 'Create an account'], ['/dashboard', 'My Dashboard'], ['/admin', 'Administration'],
 ]
 
@@ -126,6 +127,7 @@ export default function App() {
           <Route path="study-abroad" element={<ProgramsPage />} />
           <Route path="study-abroad/:slug" element={<ProgramDetailPage />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="ways-to-help" element={<WaysToHelp />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 

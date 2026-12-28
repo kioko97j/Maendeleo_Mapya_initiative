@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, HandHeart, Handshake } from 'lucide-react'
+import { ArrowRight, CalendarDays, HandHeart, Handshake, MapPin } from 'lucide-react'
 import PageHero from '../../components/PageHero'
-import { PROGRAMMES } from '../../lib/content'
+import { ABOUT, EVENTS, PROGRAMMES } from '../../lib/content'
 
 export default function Programmes() {
   return (
@@ -14,9 +14,8 @@ export default function Programmes() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Stronger communities</p>
             <h2 className="section-title">Areas we care about</h2>
-            <p className="mt-4 leading-relaxed text-slate-600">
-              Our programmes focus on learning, opportunity and community-led change. Jump to an area below, or contact us to get involved.
-            </p>
+            <p className="mt-4 leading-relaxed text-slate-600">{ABOUT.programmes}</p>
+            <p className="mt-3 text-sm text-slate-500">Jump to an area below, or contact us to get involved.</p>
           </div>
 
           <nav className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Programme areas">
@@ -54,6 +53,41 @@ export default function Programmes() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Girl child empowerment events */}
+      <section id="events" className="section scroll-mt-28 bg-slate-50">
+        <div className="container-x">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">In the community</p>
+            <h2 className="section-title">Girl Child Empowerment events</h2>
+            <p className="mt-4 leading-relaxed text-slate-600">
+              Community events in Nairobi and Machakos counties, part of our campaign to end period poverty and period shame.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {EVENTS.map((e) => (
+              <article key={e.title} className="card overflow-hidden">
+                <img src={e.image} alt={`Poster: ${e.title}, ${e.venue}`} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="font-bold">{e.title}</h3>
+                  <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
+                    <li className="flex gap-2"><CalendarDays className="size-4 shrink-0 text-brand-700" />{e.date}, {e.time}</li>
+                    <li className="flex gap-2"><MapPin className="size-4 shrink-0 text-brand-700" />{e.venue}</li>
+                  </ul>
+                </div>
+              </article>
+            ))}
+            <figure className="card flex flex-col overflow-hidden">
+              <video src="/community/girl-child-empowerment.mp4" controls preload="metadata" playsInline
+                poster="/community/sanitary-pad-drive.webp" className="aspect-square w-full bg-black object-contain" />
+              <figcaption className="p-6">
+                <h3 className="font-bold">#EndPeriodPoverty #EndPeriodShame</h3>
+                <p className="mt-2 text-sm text-slate-600">Highlights from our Girl Child Empowerment outreach.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

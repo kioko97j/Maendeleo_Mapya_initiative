@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Target, Eye, HeartHandshake, ShieldCheck, Scale, Users, Sparkles, Briefcase, GraduationCap, Globe2, Trophy, ArrowRight,
+  Target, Eye, HeartHandshake, ShieldCheck, Scale, Users, Sparkles, Briefcase, GraduationCap, Globe2, Trophy, ArrowRight, MapPin,
 } from 'lucide-react'
 import PageHero from '../../components/PageHero'
 import { CountUp } from '../../components/ui'
 import api from '../../lib/api'
 import { ORG } from '../../lib/format'
-import { PROGRAMMES } from '../../lib/content'
+import { ABOUT, AREAS_OF_OPERATION, PROGRAMMES } from '../../lib/content'
 
 const values = [
   { icon: ShieldCheck, title: 'Integrity', text: 'We are honest about costs, timelines and conditions. No hidden fees, no false promises.' },
@@ -36,20 +36,16 @@ export default function About() {
         subtitle={`Get to know ${ORG.name}: who we are, what we stand for and how we work.`} />
 
       {/* Story */}
-      {/* Owner: add the organisation's registration details and licence numbers to this section. */}
       <section id="organization" className="section scroll-mt-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <p className="eyebrow">Our story</p>
-            <h2 className="section-title">A new beginning for every person we serve</h2>
+            <p className="eyebrow">The organization</p>
+            <h2 className="section-title">{ORG.name}</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-slate-600">
+              <p>{ABOUT.registration}</p>
+              <p>{ABOUT.work}</p>
               <p>
-                {ORG.name} was founded to give job seekers and students a trustworthy path to opportunities abroad.
-                Too many people lose money and hope to unregulated agents. We set out to do things differently, with
-                transparency, verified partners and genuine after-care.
-              </p>
-              <p>
-                Today we connect clients with licensed employers in the Middle East, Europe, North America and Australia, and
+                We also connect clients with licensed employers in the Middle East, Europe, North America and Australia, and
                 with universities and colleges offering certificate, diploma, degree and postgraduate programmes. Our online
                 platform lets clients create a profile, upload their documents once and apply to many opportunities, then
                 follow each application’s progress in real time.
@@ -58,6 +54,14 @@ export default function About() {
                 Alongside this, our grassroots programmes support girls and women, education, talent, climate action, youth and
                 volunteerism, so that development reaches the whole community.
               </p>
+            </div>
+            <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
+              <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><MapPin className="size-4 text-brand-700" />Our areas of operation</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {AREAS_OF_OPERATION.map((a) => (
+                  <li key={a} className="rounded-full bg-white px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-100">{a}</li>
+                ))}
+              </ul>
             </div>
           </div>
           <div className="relative">
@@ -101,7 +105,8 @@ export default function About() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-gold-400">Our impact</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">The difference we are making</h2>
-            <p className="mt-4 text-brand-200">Live figures from our platform, updated as new people join and new opportunities open.</p>
+            <p className="mt-4 leading-relaxed text-brand-200">{ABOUT.impact}</p>
+            <p className="mt-3 text-sm text-brand-300">Live figures from our platform, updated as new people join and new opportunities open.</p>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {impact.map(({ icon: Icon, value, label }) => (
@@ -144,9 +149,9 @@ export default function About() {
             <div className="lg:col-span-3">
               <p className="eyebrow">The people behind the work</p>
               <h2 className="section-title">Maendeleo Mapya Team</h2>
-              <p className="mt-4 leading-relaxed text-slate-600">
-                Our team works alongside communities to support learning, opportunity and positive change. We are always glad to hear
-                from volunteers, partners and anyone who shares our vision.
+              <p className="mt-4 leading-relaxed text-slate-600">{ABOUT.team}</p>
+              <p className="mt-3 leading-relaxed text-slate-600">
+                We are always glad to hear from volunteers, partners and anyone who shares our vision.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/contact?subject=Team%20enquiry" className="btn-primary group">Contact the team <ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>

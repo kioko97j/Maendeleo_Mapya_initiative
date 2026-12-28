@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Briefcase, GraduationCap, ShieldCheck, Plane, FileCheck2, UserPlus, Send, Globe2,
-  Handshake, Quote, BadgeCheck, Languages, Expand, Sparkles,
+  Handshake, Quote, BadgeCheck, Languages, Expand, Sparkles, MapPin,
 } from 'lucide-react'
 import api from '../../lib/api'
 import { JobCard, ProgramCard } from '../../components/opportunities'
 import { CountUp, Lightbox } from '../../components/ui'
-import { COMMUNITY_PHOTOS, PROGRAMMES } from '../../lib/content'
+import { ABOUT, AREAS_OF_OPERATION, COMMUNITY_PHOTOS, PROGRAMMES } from '../../lib/content'
 import HomeHero from '../../components/HomeHero'
 
 const services = [
@@ -109,11 +109,20 @@ export default function Home() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionIntro center={false} eyebrow="Who we are" title="Building new futures through opportunity and community" />
-            <p className="mt-5 leading-relaxed text-slate-600">
+            <p className="mt-5 leading-relaxed text-slate-600">{ABOUT.registration}</p>
+            <p className="mt-4 leading-relaxed text-slate-600">
               “Maendeleo Mapya” means <em>new development</em>. We believe that working or studying abroad, done safely and fairly,
               can change the lives of individuals, families and communities. We vet partner employers and institutions, explain every
               cost upfront, and walk with our clients from the first application to life in their new country.
             </p>
+            <p className="mt-6 text-sm font-semibold text-slate-900">Our areas of operation</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {AREAS_OF_OPERATION.map((a) => (
+                <li key={a} className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-100">
+                  <MapPin className="size-3.5" />{a}
+                </li>
+              ))}
+            </ul>
             <Link to="/about" className="btn-outline group mt-8">Learn more about us <ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -137,8 +146,7 @@ export default function Home() {
       <section className="section bg-slate-50">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionIntro center={false} eyebrow="Our programmes" title="Grassroots work that changes lives"
-              text="Beyond placements, we run community programmes focused on learning, opportunity and community-led change." />
+            <SectionIntro center={false} eyebrow="Our programmes" title="Maendeleo Mapya Programmes" text={ABOUT.programmes} />
             <Link to="/programmes" className="btn-outline group shrink-0">All programmes <ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -246,7 +254,7 @@ export default function Home() {
             {COMMUNITY_PHOTOS.map((p, i) => (
               <button key={p.src} type="button" onClick={() => setPhoto(i)}
                 className={`group relative overflow-hidden rounded-2xl text-left ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 ${
-                  i === 0 ? 'sm:col-span-2 sm:row-span-2' : i === 3 ? 'lg:col-span-2' : ''}`}
+                  i === 0 ? 'sm:col-span-2 sm:row-span-2' : i === 3 ? 'lg:col-span-2' : i === 6 ? 'sm:col-span-2' : ''}`}
                 aria-label={`View photo: ${p.caption}`}>
                 <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className="size-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/10 to-transparent opacity-80 transition group-hover:opacity-100" />
